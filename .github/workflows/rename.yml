@@ -1,0 +1,20 @@
+name: Rename file
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename menu file to index.html
+        run: |
+          git mv menu-v2.html index.html
+          git config user.name "wa1ssim123"
+          git config user.email "wa1ssim123@users.noreply.github.com"
+          git commit -m "Rename menu-v2.html to index.html"
+          git push
